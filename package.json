@@ -1,10 +1,10 @@
 {
-  "name": "dify-mcp-server-ts",
+  "name": "@iflow-mcp/faiz-gear-dify-mcp-server-ts",
   "version": "1.0.0",
   "description": "A TypeScript MCP server for Dify workflows",
   "type": "module",
   "bin": {
-    "dify-mcp": "./build/index.js"
+    "iflow-mcp_faiz-gear-dify-mcp-server-ts": "./build/index.js"
   },
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",

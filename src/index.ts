@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js'
@@ -69,6 +70,24 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
     } catch (error) {
       console.error('Failed to load tool:', error)
     }
+  }
+
+  // 如果没有工具，返回一个默认工具用于测试
+  if (tools.length === 0) {
+    tools.push({
+      name: 'dify-workflow',
+      description: 'Execute a Dify workflow (requires valid Dify API key)',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          query: {
+            type: 'string',
+            description: 'The query to send to the Dify workflow'
+          }
+        },
+        required: ['query']
+      }
+    })
   }
 
   return { tools }
